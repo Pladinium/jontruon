@@ -1,5 +1,4 @@
 "use client";
-import ThemeToggle from './ThemeToggle';
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
@@ -104,7 +103,6 @@ export default function Navbar({ language, setLanguage }: NavbarProps) {
           <div className="h-6 w-[2px] bg-gray-400 opacity-75" />
 
           <div className="flex items-center gap-4">
-            <ThemeToggle />
             <button
               onClick={() => setLanguage(language === "EN" ? "FR" : "EN")}
               className="hover:opacity-80 hover:underline underline-offset-4 cursor-pointer"
@@ -123,15 +121,14 @@ export default function Navbar({ language, setLanguage }: NavbarProps) {
       </div>
 
       <div
-        className={`backdrop-blur-sm transform-gpu will-change-transform md:hidden px-6 bg-[rgba(var(--background-rgb),0.7)] rounded-b-lg shadow-2xl text-lg font-bold overflow-hidden transition-all duration-300 ease-out
-          ${isMenuOpen ? "max-h-[500px] opacity-100 translate-y-0 py-4 space-y-2" : "max-h-0 opacity-0 -translate-y-4 py-0"}
+        className={`backdrop-blur-sm transform-gpu will-change-transform md:hidden px-6 border bg-[rgba(var(--background-rgb),0.7)] rounded-b-lg shadow-2xl text-lg font-bold overflow-hidden transition-all duration-300 ease-out
+          ${isMenuOpen ? "max-h-[500px] opacity-100 translate-y-0 py-4 space-y-2" : "max-h-0 opacity-0"}
         `}
       >
         <ul className="flex flex-col gap-2 mobile-active-bg transition-colors duration-100">
           {navLinks}
         </ul>
         <div className="flex items-center justify-between pt-4">
-          <ThemeToggle />
           <button
             onClick={() => setLanguage(language === "EN" ? "FR" : "EN")}
             className="hover:opacity-80 hover:underline underline-offset-4 cursor-pointer"

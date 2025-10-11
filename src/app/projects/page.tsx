@@ -2,7 +2,6 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, useMemo } from "react";
 import { useLanguage } from "../components/LanguageContext";
-import { useTheme } from "../components/ThemeContext"; // not used, cut the noise
 
 type TLItem = {
   year: string;
@@ -19,6 +18,15 @@ const MONTH_INDEX: Record<string, number> = {
 };
 
 const timelineData: TLItem[] = [
+  {
+    year: "2025",
+    month: { EN: "August", FR: "Août" },
+    title: { EN: "TruoX LIMS Development", FR: "Développement de TruoX LIMS" },
+    description: {
+      EN: "Designed and developed a custom Laboratory Information Management System (LIMS) for TruoX Laboratories from the ground up using Django, React, PostgreSQL, and Docker. Drafted and implemented a full GAMP5-compliant validation framework including the VMP, URS, FRS, SDS, RTM, and IQ/OQ/PQ protocols, ensuring regulatory alignment with FDA 21 CFR Part 11 and Health Canada GMP standards.",
+      FR: "Conception et développement d'un système de gestion de l'information de laboratoire (LIMS) personnalisé pour TruoX Laboratories à partir de zéro, en utilisant Django, React, PostgreSQL et Docker. Rédaction et mise en œuvre d'un cadre complet de validation conforme à GAMP5, incluant le VMP, URS, FRS, SDS, RTM et les protocoles IQ/OQ/PQ, garantissant la conformité réglementaire avec la FDA 21 CFR Part 11 et les normes BPF de Santé Canada.",
+    },
+  },
   {
     year: "2025",
     month: {EN: "July", FR: "Juillet"},
@@ -89,8 +97,6 @@ export default function TimelinePage() {
   const {language} = useLanguage();
   const [loaded, setLoaded] = useState(false);
   const lang = language === "FR" ? "FR" : "EN";
-  const {darkMode} = useTheme();
-  const [hasMounted, setHasMounted] = useState(false);
 
 
   const sortedTimelineData = useMemo(() => {
@@ -106,7 +112,6 @@ export default function TimelinePage() {
   const scrollLeft = useRef(0);
 
   useEffect(() => setLoaded(true), []);
-  useEffect(() => {setHasMounted(true);}, []);
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!scrollRef.current) return;
@@ -183,12 +188,11 @@ export default function TimelinePage() {
                   }`}
                 ></div>
 
-                {hasMounted && (
+
                 <div
                   className={`absolute ${
                     isEven ? "bottom-[calc(50%+3rem)]" : "top-[calc(50%+3rem)]"
-                  } left-1/2 -translate-x-1/2 bg-[var(--background)] text-[var(--foreground)] rounded-lg p-6 text-center w-80
-                   ${darkMode ? "shadow-[0_2px_10px_rgba(255,255,255,0.5)]" : "shadow-2xl"}`}
+                  } left-1/2 -translate-x-1/2 bg-[var(--background)] text-[var(--foreground)] border rounded-md p-6 text-center w-80 shadow-2xl}`}
                 >
 
                   {item.image && (
@@ -197,7 +201,7 @@ export default function TimelinePage() {
                       width={0}
                       height={0}
                       alt={item.imageAlt || `${item.title.EN} logo`}
-                      className={`w-36 h-auto mb-4 mx-auto ${darkMode ? "invert" : ""}`}
+                      className={`w-36 h-auto mb-4 mx-auto`}
                     />
                   )}
                   <h3 className="text-xl font-bold">
@@ -207,7 +211,6 @@ export default function TimelinePage() {
                     {language === "EN" ? item.description.EN : item.description.FR}
                   </p>
                 </div>
-                )}
               </div>
               );
             })}
@@ -221,7 +224,7 @@ export default function TimelinePage() {
             {sortedTimelineData.map((item) => (
               <div key={`${item.year}-${item.month}-${item.title.EN}`} className="relative">
                 <span className="absolute -translate-x-13 top-2 w-4 h-4 rounded-full bg-[var(--foreground)] border-4 border-[var(--background)]" />
-                <div className={`bg-[var(--background)] text-[var(--foreground)] rounded-lg p-6 ${hasMounted && darkMode ? "shadow-[0_2px_10px_rgba(255,255,255,0.5)]" : "shadow-2xl"}`}>
+                <div className={`bg-[var(--background)] text-[var(--foreground)] rounded-lg p-6 "shadow-2xl`}>
                   {item.image && (
                     <div className="mb-4 overflow-hidden rounded-md">
                       <Image src={item.image} alt={item.imageAlt || item.title.EN} width={640} height={360} className="w-full h-auto object-cover" priority />

@@ -2,7 +2,6 @@
 import {useEffect, useState} from "react";
 import Image from "next/image";
 import {useLanguage} from "../components/LanguageContext";
-import {useTheme} from "../components/ThemeContext";
 import {ChevronLeft, ChevronRight} from "lucide-react";
 import {motion, AnimatePresence} from "framer-motion";
 
@@ -10,12 +9,9 @@ export default function AboutPage() {
   const [loaded, setLoaded] = useState(false);
   const {language} = useLanguage();
   const [direction, setDirection] = useState(1);
-  const {darkMode} = useTheme();
-  const [hasMounted, setHasMounted] = useState(false);
 
   useEffect(() => {
     setLoaded(true);
-    setHasMounted(true);
   }, []);
 
   const reversedAircraftList = [
@@ -30,7 +26,7 @@ export default function AboutPage() {
     { rank: 1, name: "Boeing/Sikorsky RAH-66 Comanche", image: "/assets/aircraft/rah66.jpg", source: "By Sikorsky, Copyrighted, https://sikorskyarchives.com/home/sikorsky-product-history/helicopter-innovation-era/boeing-sikorsky-rah-66/"},
     { rank: 2, name: "Boeing AH-64E Apache Guardian", image: "/assets/aircraft/ah64.webp", source: "By US Army - File:1-25 ARB heats up training 141905-A-AB123-001-CC.jpg, Public Domain, https://commons.wikimedia.org/w/index.php?curid=41649597"},
     { rank: 3, name: "Mil Mi-35 HindE", image: "/assets/aircraft/mi35.webp", source: "By Yevgeny Volkov - http://russianplanes.net/id99985, CC BY 3.0, https://commons.wikimedia.org/w/index.php?curid=27293564" },
-    { rank: 4, name: "Kamov Ka-50 Black Shark", image: "/ka50.webp", source: "Direct Source Unknown, https://www.reddit.com/r/Helicopters/comments/qf2h64/ka50_black_shark"},
+    { rank: 4, name: "Kamov Ka-50 Black Shark", image: "/assets/aircraft/ka50.webp", source: "Direct Source Unknown, https://www.reddit.com/r/Helicopters/comments/qf2h64/ka50_black_shark"},
     { rank: 5, name: "Bell AH-1Z Viper", image: "/assets/aircraft/ah1z.webp", source: "By Cpl. Jonathan L. Gonzalez - US Marines, Public Domain, https://commons.wikimedia.org/w/index.php?curid=128512915"},
   ].reverse();
 
@@ -267,8 +263,7 @@ export default function AboutPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, delay: idx * 0.1 }}
                     viewport={{ once: true }}
-                    className={`rounded-xl overflow-hidden bg-[var(--background)] transition-transform duration-300 hover:scale-110 hover:-translate-y-1"
-                    ${hasMounted && darkMode ? "shadow-[0_2px_10px_rgba(255,255,255,0.5)]" : "shadow-2xl"}`}
+                    className={`rounded-md overflow-hidden bg-[var(--background)] transition-transform duration-300 hover:scale-110 hover:-translate-y-1 shadow-2xl`}
                     >
                     <div className="relative w-full aspect-[20/9]">
                       <Image
@@ -308,11 +303,10 @@ export default function AboutPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: idx * 0.1 }}
                   viewport={{ once: true }}
-                  className={`rounded-xl overflow-hidden drop-shadow-2xl bg-[var(--background)]
-                            transition-transform duration-300 hover:scale-105 hover:-translate-y-1
-                            ${hasMounted && darkMode ? "shadow-[0_2px_10px_rgba(255,255,255,0.5)]" : "shadow-2xl"}`}
+                  className={`rounded-md overflow-hidden drop-shadow-2xl bg-[var(--background)]
+                            transition-transform duration-300 hover:scale-105 hover:-translate-y-1 shadow-2xl`}
                   >
-                  <div className="relative w-full aspect-[4/5] overflow-hidden rounded-t-xl">
+                  <div className="relative w-full aspect-[4/5] overflow-hidden rounded-t-md">
                     <Image
                       src={fragrance.image}
                       alt={fragrance.name}

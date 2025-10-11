@@ -2,7 +2,6 @@
 import { useState, useEffect } from "react";
 import { useLanguage } from "./components/LanguageContext";
 import Image from "next/image";
-import { useTheme } from "./components/ThemeContext";
 import { Copy } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -103,7 +102,6 @@ export default function HomePage() {
   useEffect(() => {setHasMounted(true);}, []);
 
   const { language } = useLanguage();
-  const { darkMode } = useTheme();
 
   return (
     <main className={`flex flex-col items-center justify-center min-h-screen bg-[var(--background)] text-[var(--foreground)] transition-colors duration-200 ease-out`}>
@@ -116,12 +114,14 @@ export default function HomePage() {
               width={600}
               height={600}
               className="opacity-20 w-full h-auto"
+              loading="lazy"
+              decoding="async"
             />
           </div>
 
         <div className="w-40 h-40 rounded-full overflow-hidden">
           <Image
-            src="/assets/personal/image-1.jpg"
+            src="/assets/personal/Portait.jpg"
             alt="Jonathan Truong portrait"
             width={160}
             height={160}
@@ -141,18 +141,18 @@ export default function HomePage() {
 
           <p className="text-lg font-bold text-[var(--foreground)] max-w-prose">
             {language === "EN"
-              ? "Pharmacology Student at McGill | Developing Expertise in Pharmaceutical Manufacturing and Quality Systems"
-              : "Étudiant en pharmacologie à McGill | Développement d'une expertise en fabrication pharmaceutique et en systèmes de qualité"}
+              ? "Pharmacology Graduate from McGill | Developing Expertise in Pharmaceutical Manufacturing and Quality Systems"
+              : "Gradué en pharmacologie de McGill | Développement d'une expertise en fabrication pharmaceutique et en systèmes de qualité"}
           </p>
 
           <div className="flex gap-4 mt-4">
-            <a href="/resume" className="px-4 py-2 rounded-lg border border-[var(--foreground)] bg-[var(--background)] font-semibold text-[var(--foreground)] hover:bg-[var(--foreground)] hover:text-[var(--background)] transition">
+            <a href="/resume" className="px-4 py-2 rounded-md border border-[var(--foreground)] text-[var(--foreground)] font-semibold hover:bg-[var(--foreground)] hover:text-[var(--background)] transition">
               {language === "EN" ? "Resume" : "CV"}
             </a>
-            <a href="/projects" className="px-4 py-2 rounded-lg border border-[var(--foreground)] text-[var(--foreground)] font-semibold hover:bg-[var(--foreground)] hover:text-[var(--background)] transition">
+            <a href="/projects" className="px-4 py-2 rounded-md border border-[var(--foreground)] text-[var(--foreground)] font-semibold hover:bg-[var(--foreground)] hover:text-[var(--background)] transition">
               {language === "EN" ? "Projects" : "Projets"}
             </a>
-            <a href="/resources" className="px-4 py-2 rounded-lg border border-[var(--foreground)] text-[var(--foreground)] font-semibold hover:bg-[var(--foreground)] hover:text-[var(--background)] transition">
+            <a href="/resources" className="px-4 py-2 rounded-md border border-[var(--foreground)] text-[var(--foreground)] font-semibold hover:bg-[var(--foreground)] hover:text-[var(--background)] transition">
               {language === "EN" ? "Resources" : "Ressources"}
             </a>
           </div>
@@ -176,7 +176,7 @@ export default function HomePage() {
               <Copy size={12} />
               {language === "EN" 
                 ? (copied ? "Copied!" : "Copy Email") 
-                : (copied ? "Copié !" : "Copier l'adresse") }
+                : (copied ? "Copié!" : "Copier l'adresse") }
             </button>
           </div>
 
@@ -189,7 +189,7 @@ export default function HomePage() {
                 className="inline-block"
               >
                 <Image
-                  src={darkMode ? "/assets/logos/linkedin-logo-white.png" : "/assets/logos/linkedin-logo-black.png"}
+                  src={"/assets/logos/linkedin-logo-black.png"}
                   alt="LinkedIn icon"
                   width={36}
                   height={36}
@@ -206,7 +206,7 @@ export default function HomePage() {
                 className="inline-block"
               >
                 <Image
-                  src={darkMode ? "/assets/logos/github-white.png" : "/assets/logos/github-dark.png"}
+                  src={"/assets/logos/github-dark.png"}
                   alt="Github Icon"
                   width={36}
                   height={36}
@@ -215,7 +215,6 @@ export default function HomePage() {
               </a>
             )}
           </div>
-
 
               </section>
               
@@ -233,8 +232,8 @@ export default function HomePage() {
                     </p>
                     <p>
                       {language === "EN"
-                        ? "I'm currently looking for internships or work opportunities at a pharmaceutical company to gain experience, learn from industry professionals, and build meaningful connections."
-                        : "Je actuellement cherche un stage ou un emploi dans une entreprise pharmaceutique afin d'acquérir une expérience pratique, d'apprendre des professionnels de l'industrie et de nouer des liens solides."}
+                        ? "I'm currently employed at Grifols Canada Therapeutics Inc. as a sterile drug production technician to gain experience, learn from industry professionals, and build meaningful connections."
+                        : "En ce moment, je suis employé chez Grifols Canada Therapeutics Inc. en tant que technicien en production stérile afin d'acquérir une expérience pratique, d'apprendre des professionnels de l'industrie et de nouer des liens solides."}
                     </p>
                     <p>
                       {language === "EN"
@@ -272,18 +271,16 @@ export default function HomePage() {
                       whileInView={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.4, delay: idx * 0.1 }}
                       viewport={{ once: true }}
-                      className={`rounded-lg overflow-hidden bg-[var(--background)] p-6 flex flex-col items-center text-center
-                        transition-transform duration-300 hover:scale-105 hover:-translate-y-1
-                        ${hasMounted && darkMode ? "shadow-[0_2px_10px_rgba(255,255,255,0.5)]" : "shadow-2xl"}`}
+                      className={`rounded-md overflow-hidden bg-[var(--background)] p-6 flex flex-col items-center text-center
+                        transition-transform duration-300 hover:scale-105 hover:-translate-y-1 shadow-2xl`}
                     >
                       {hasMounted && (
                         <Image
-                          src={darkMode ? topic.icon.light : topic.icon.dark}
+                          src={topic.icon.dark}
                           alt={language === "EN" ? `${topic.title.EN} Icon` : `${topic.title.FR} Icône`}
                           width={160}
                           height={160}
                           className="mb-4"
-                          priority
                         />
                       )}
 
@@ -311,11 +308,11 @@ export default function HomePage() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 viewport={{ once: true }}
                 className="px-6 py-12">
-                <h2 className="text-3xl font-bold mb-4">{language === "EN" ? "Any Question?" :"Avez-vous des questions ?"}</h2>
+                <h2 className="text-3xl font-bold mb-4">{language === "EN" ? "Any Question?" :"Avez-vous des questions?"}</h2>
                 <p className="text-[var(--foreground)] mb-4 text-lg font-[450]">
                   {language === "EN"
                   ? "Feel free to reach out for any question, feedback, or collaboration! Every e-mail is welcome, and I will do my best to reply."
-                  : "N'hésitez pas à me contacter pour toute question, suggestion ou collaboration ! Chaque courriel est le bienvenu, et je ferai de mon mieux pour répondre."
+                  : "N'hésitez pas à me contacter pour toute question, suggestion ou collaboration! Chaque courriel est le bienvenu, et je ferai de mon mieux pour répondre."
                   }
                 </p>
                   <div className="flex flex-col items-center mt-2">
@@ -332,7 +329,7 @@ export default function HomePage() {
                         setCopied(true);
                         setTimeout(() => setCopied(false), 2000);
                       }}
-                      className="mt-2 flex items-center gap-1 text-xs px-2 py-1 hover:bg-[var(--foreground)] font-semibold hover:text-[var(--background)] transition-colors duration-200 ease-out"
+                      className="mt-2 flex items-center gap-1 text-xs px-2 py-1 hover:bg-[var(--foreground)] font-semibold hover:text-[var(--background)]"
                     >
                       <Copy size={12} />
                       {language === "EN" ? (copied ? "Copied!" : "Copy Email") : (copied ? "Copié !" : "Copier l'adresse") }

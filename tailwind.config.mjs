@@ -1,12 +1,16 @@
+import tailwindScrollbar from 'tailwind-scrollbar'
+
+/** @type {import('tailwindcss').Config} */
 export default {
   content: [
     "./app/**/*.{ts,tsx,js,jsx}",
     "./src/**/*.{ts,tsx,js,jsx}"
   ],
-  darkMode: "class",
   theme: {
     extend: {},
   },
-  plugins: [],
+  plugins: [
+    tailwindScrollbar({ nocompatible: true }),
+  ],
 };
 

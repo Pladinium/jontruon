@@ -8,10 +8,10 @@ export default function ResumePage() {
   const [loaded, setLoaded] = useState(false);
 
   const pages = language === "EN"
-    ? ["/assets/resume/cv-san-en-1.jpg", "/assets/resume/cv-san-en-2.jpg"]
-    : ["/assets/resume/cv-san-fr-1.jpg", "/assets/resume/cv-san-fr-2.jpg"];
+    ? ["/assets/resume/resume_english_page-0001.jpg", "/assets/resume/resume_english_page-0002.jpg"]
+    : ["/assets/resume/resume_french_page-0001.jpg", "/assets/resume/resume_french_page-0002.jpg"];
 
-  const pdf = language === "EN" ? "/cv-en.pdf" : "/cv-fr.pdf";
+  const pdf = language === "EN" ? "/assets/resume/resume_english.pdf" : "/assets/resume/resume_french.pdf";
 
   useEffect(() => {
     setLoaded(true);
